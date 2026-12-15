@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fast Shop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:white;font-family:Arial,sans-serif}
+header{background:#191a20;padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #ff7900}
+.logo{font-size:27px;font-weight:bold;color:#ff7900}
+select,input{padding:12px;border-radius:9px;border:1px solid #444;background:#25262d;color:white}
+.hero{text-align:center;padding:40px 15px;background:#1b1b20}
+.hero h1{color:#ff7900;font-size:34px}
+.search{width:90%;max-width:450px;margin:15px auto}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:15px}
+.card{background:#202127;border-radius:13px;padding:15px;text-align:center}
+.pic{font-size:65px;padding:15px}
+.card h3{margin:8px}
+.price{color:#ff7900;font-size:21px;font-weight:bold}
+button{background:#ff7900;color:white;border:0;padding:12px;border-radius:9px;font-weight:bold;cursor:pointer}
+.card button{width:100%;margin-top:10px}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">⚡ FAST SHOP</div>
+<select id="lang" onchange="changeLang()">
+<option value="en">English</option>
+<option value="tk">Türkmençe</option>
+<option value="ru">Русский</option>
+<option value="zh">中文</option>
+<option value="tr">Türkçe</option>
+</select>
+</header>
+
+<section class="hero">
+<h1 id="welcome">Welcome to Fast Shop!</h1>
+<p id="subtitle">Your campus online store</p>
+<input class="search" id="search" placeholder="Search products..." oninput="filterProducts()">
+<h3>🛒 <span id="cartText">Cart</span>: <span id="cart">0</span></h3>
+</section>
+
+<main class="products" id="products"></main>
+
+<footer>
+<p>⚡ FAST SHOP</p>
+<p>© 2026 Fast Shop Online Store</p>
+<p>Alipay | WeChat Pay</p>
+<p>Payment integration coming soon.</p>
+</footer>
+
+<script>
+const words={
+en:["Welcome to Fast Shop!","Your campus online store","Search products...","Cart","Add to Cart"],
+tk:["Fast Shop-a hoş geldiňiz!","Siziň uniwersitet dükanyňyz","Haryt gözle...","Sebet","Sebede goş"],
+ru:["Добро пожаловать в Fast Shop!","Ваш студенческий магазин","Поиск товаров...","Корзина","В корзину"],
+zh:["欢迎来到 Fast Shop！","您的校园网上商店","搜索商品...","购物车","加入购物车"],
+tr:["Fast Shop'a hoş geldiniz!","Kampüs çevrimiçi mağazanız","Ürün ara...","Sepet","Sepete ekle"]
+};
+
+const items=[
+{icon:"🥤",name:["Coca-Cola","Coca-Cola","Кока-Кола","可口可乐","Coca-Cola"],price:3.5},
+{icon:"💧",name:["Water","Suw","Вода","矿泉水","Su"],price:2},
+{icon:"🍪",name:["Biscuits","Peçenye","Печенье","饼干","Bisküvi"],price:4},
+{icon:"🍜",name:["Noodles","Lagmaç","Лапша","方便面","Erişte"],price:5},
+{icon:"📓",name:["Notebook","Depder","Тетрадь","笔记本","Defter"],price:6},
+{icon:"🍫",name:["Chocolate","Şokolad","Шоколад","巧克力","Çikolata"],price:4.5}
+];
+
+let cart=0;
+let language="en";
+
+function render(){
+const list=document.getElementById("products");
+list.innerHTML="";
+items.forEach(item=>{
+const name=item.name[["en","tk","ru","zh","tr"].indexOf(language)];
+list.innerHTML+=`
+<div class="card">
+<div class="pic">${item.icon}</div>
+<h3>${name}</h3>
+<div class="price">¥${item.price.toFixed(2)}</div>
+<button onclick="addCart()">${words[language][4]}</button>
+</div>`;
+});
+}
+
+function changeLang(){
+language=document.getElementById("lang").value;
+let w=words[language];
+document.getElementById("welcome").textContent=w[0];
+document.getElementById("subtitle").textContent=w[1];
+document.getElementById("search").placeholder=w[2];
+document.getElementById("cartText").textContent=w[3];
+render();
+}
+
+function addCart(){
+cart++;
+document.getElementById("cart").textContent=cart;
+}
+
+function filterProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach((card,i)=>{
+card.style.display=items[i].name.some(n=>n.toLowerCase().includes(q))?"block":"none";
+});
+}
+
+render();
+</script>
+</body>
+</html>

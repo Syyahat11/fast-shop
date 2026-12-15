@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173d32">
+<title>FAST SHOP</title>
+<style>
+:root{--green:#173d32;--cream:#f7f3e9;--coral:#ef765e;--lime:#d9ef9b;--ink:#20332d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--green);color:white;padding:22px 16px 18px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:900px;margin:auto}
+.logo{font-weight:900;font-size:25px;letter-spacing:1px}.tag{font-size:12px;color:#d9ef9b;margin-top:4px}
+select,button,input{font:inherit;border:0;border-radius:12px;padding:11px}
+select{background:#fff;color:#173d32}
+main{max-width:900px;margin:22px auto;padding:0 14px}
+.hero{background:#e8edda;border-radius:20px;padding:20px;margin-bottom:18px}
+.hero h1{margin:0 0 8px;font-size:25px}.hero p{margin:0;line-height:1.45}
+.bar{display:flex;gap:9px;margin:15px 0}.bar input{flex:1;min-width:0;border:1px solid #d6d7c9;background:white}
+h2{font-size:19px}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:white;border-radius:17px;padding:12px;box-shadow:0 3px 14px #173d3210}
+.photo{height:105px;border-radius:12px;background:#f0eee5;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#87948a}
+.photo img{width:100%;height:100%;object-fit:cover}.card h3{font-size:15px;margin:10px 0 5px}
+.price{font-weight:800;color:#d65e49;margin-bottom:10px}
+button{background:var(--green);color:white;cursor:pointer;font-weight:700}
+button.alt{background:var(--lime);color:var(--green)}button.small{padding:8px 10px;font-size:13px}
+.cart,.admin{background:white;border-radius:18px;padding:15px;margin-top:20px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eee}
+.muted{font-size:12px;color:#68766f;line-height:1.5}
+.admin input{border:1px solid #ddd;width:100%;margin:5px 0}
+.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+footer{text-align:center;padding:25px;color:#78837c;font-size:12px}
+@media(max-width:420px){.logo{font-size:21px}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="logo">FAST SHOP</div><div class="tag" id="tagline">Talyplar üçin amatly dükan</div></div>
+<select id="lang" aria-label="Language"><option value="tk">Türkmençe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="en">English</option><option value="tr">Türkçe</option></select></div></header>
+<main>
+<section class="hero"><h1 id="welcome">Hoş geldiňiz!</h1><p id="intro">Içgiler, iýmitler we gündelik zerur zatlar — hemmesi bir ýerde.</p></section>
+<div class="bar"><input id="search" placeholder="Haryt gözle..."><button class="alt" onclick="renderProducts()" id="searchBtn">Gözle</button></div>
+<h2 id="productsTitle">Harytlar</h2><section class="products" id="products"></section>
+<section class="cart"><h2 id="cartTitle">Sebet</h2><div id="cartItems" class="muted">Sebet boş.</div><div class="line"><b id="totalLabel">Jemi</b><b id="total">0.00 ¥</b></div>
+<p class="muted" id="payNote">Töleg usullary: Alipay / WeChat Pay (demo görnüşi — hakyky töleg birikdirilmedik).</p><button onclick="checkout()" id="checkoutBtn">Sargyt et (demo)</button></section>
+<section class="admin"><h2 id="adminTitle">Dükany dolandyrmak</h2><p class="muted" id="adminNote">Täze haryt goşmak üçin maglumatlary giriziň. Bu demo maglumatlary diňe şu telefondaky brauzerde saklaýar.</p>
+<input id="pname" placeholder="Harydyň ady"><div class="admin-row"><input id="pprice" type="number" min="0" step="0.01" placeholder="Bahasy ¥"><input id="pimage" type="file" accept="image/*"></div><button class="alt" onclick="addProduct()" id="addBtn">Haryt goş</button>
+</section>
+</main><footer>FAST SHOP · Student convenience store</footer>
+<script>
+const words={
+tk:{tag:"Talyplar üçin amatly dükan",welcome:"Hoş geldiňiz!",intro:"Içgiler, iýmitler we gündelik zerur zatlar — hemmesi bir ýerde.",search:"Haryt gözle...",searchBtn:"Gözle",products:"Harytlar",cart:"Sebet",empty:"Sebet boş.",total:"Jemi",pay:"Töleg usullary: Alipay / WeChat Pay (demo görnüşi — hakyky töleg birikdirilmedik).",checkout:"Sargyt et (demo)",admin:"Dükany dolandyrmak",adminNote:"Täze haryt goşmak üçin maglumatlary giriziň. Bu demo maglumatlary diňe şu telefondaky brauzerde saklaýar.",name:"Harydyň ady",price:"Bahasy ¥",add:"Haryt goş",added:"Sebede goşuldy",order:"Demo sargydyňyz taýýar. Hakyky sargyt/töleg ulgamy birikdirilmedik."},
+zh:{tag:"学生便利商店",welcome:"欢迎光临！",intro:"饮料、食品和日常用品，一站购齐。",search:"搜索商品...",searchBtn:"搜索",products:"商品",cart:"购物车",empty:"购物车是空的。",total:"合计",pay:"支付方式：支付宝 / 微信支付（演示，尚未接入真实支付）。",checkout:"提交订单（演示）",admin:"商店管理",adminNote:"添加商品。演示数据仅保存在当前手机浏览器中。",name:"商品名称",price:"价格 ¥",add:"添加商品",added:"已加入购物车",order:"演示订单已准备好。尚未接入真实订单或支付系统。"},
+ru:{tag:"Магазин для студентов",welcome:"Добро пожаловать!",intro:"Напитки, еда и товары на каждый день — в одном месте.",search:"Поиск товара...",searchBtn:"Найти",products:"Товары",cart:"Корзина",empty:"Корзина пуста.",total:"Итого",pay:"Оплата: Alipay / WeChat Pay (демо, реальные платежи не подключены).",checkout:"Оформить (демо)",admin:"Управление магазином",adminNote:"Добавленные товары сохраняются только в браузере этого телефона.",name:"Название товара",price:"Цена ¥",add:"Добавить товар",added:"Добавлено в корзину",order:"Демо-заказ готов. Реальная система заказов и оплаты не подключена."},
+en:{tag:"Student convenience store",welcome:"Welcome!",intro:"Drinks, snacks and everyday essentials — all in one place.",search:"Search products...",searchBtn:"Search",products:"Products",cart:"Cart",empty:"Your cart is empty.",total:"Total",pay:"Payment options: Alipay / WeChat Pay (demo only; real payments are not connected).",checkout:"Place order (demo)",admin:"Store management",adminNote:"Added products are saved only in this phone's browser.",name:"Product name",price:"Price ¥",add:"Add product",added:"Added to cart",order:"Your demo order is ready. Real ordering and payment are not connected."},
+tr:{tag:"Öğrenciler için market",welcome:"Hoş geldiniz!",intro:"İçecekler, yiyecekler ve günlük ihtiyaçlar — hepsi bir arada.",search:"Ürün ara...",searchBtn:"Ara",products:"Ürünler",cart:"Sepet",empty:"Sepet boş.",total:"Toplam",pay:"Ödeme: Alipay / WeChat Pay (demo; gerçek ödeme bağlı değil).",checkout:"Sipariş ver (demo)",admin:"Mağaza yönetimi",adminNote:"Eklenen ürünler yalnızca bu telefonun tarayıcısında saklanır.",name:"Ürün adı",price:"Fiyat ¥",add:"Ürün ekle",added:"Sepete eklendi",order:"Demo siparişiniz hazır. Gerçek sipariş ve ödeme sistemi bağlı değil."}
+};
+let lang="tk", products=JSON.parse(localStorage.getItem("fs_products")||"null")||[
+{id:1,name:"Coca-Cola 330ml",price:3.3,image:""},
+{id:2,name:"Suw",price:1.5,image:""},
+{id:3,name:"Çips",price:4,image:""}
+],cart=[];
+function t(k){return words[lang][k]}
+function applyLang(){lang=document.getElementById("lang").value;document.documentElement.lang=lang;
+for(const [id,key] of [["tagline","tag"],["welcome","welcome"],["intro","intro"],["searchBtn","searchBtn"],["productsTitle","products"],["cartTitle","cart"],["totalLabel","total"],["payNote","pay"],["checkoutBtn","checkout"],["adminTitle","admin"],["adminNote","adminNote"],["addBtn","add"]])document.getElementById(id).textContent=t(key);
+document.getElementById("search").placeholder=t("search");document.getElementById("pname").placeholder=t("name");document.getElementById("pprice").placeholder=t("price");renderProducts();renderCart()}
+function renderProducts(){let q=document.getElementById("search").value.toLowerCase();document.getElementById("products").innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<article class="card"><div class="photo">${p.image?`<img src="${p.image}">`:"FAST SHOP"}</div><h3>${esc(p.name)}</h3><div class="price">${Number(p.price).toFixed(2)} ¥</div><button class="small" onclick="addCart(${p.id})">＋</button></article>`).join("")||"<p>No products</p>"}
+function renderCart(){let el=document.getElementById("cartItems");el.innerHTML=cart.length?cart.map((x,i)=>`<div class="line"><span>${esc(x.name)} × ${x.qty}</span><span>${(x.price*x.qty).toFixed(2)} ¥ <button class="small" onclick="removeCart(${i})">−</button></span></div>`).join(""):t("empty");document.getElementById("total").textContent=cart.reduce((s,x)=>s+x.price*x.qty,0).toFixed(2)+" ¥"}
+function addCart(id){let p=products.find(x=>x.id===id),x=cart.find(x=>x.id===id);x?x.qty++:cart.push({...p,qty:1});renderCart();alert(t("added"))}
+function removeCart(i){cart.splice(i,1);renderCart()}
+function addProduct(){let name=document.getElementById("pname").value.trim(),price=Number(document.getElementById("pprice").value),file=document.getElementById("pimage").files[0];if(!name||!Number.isFinite(price)||price<0)return alert("Enter product name and price");let save=image=>{products.push({id:Date.now(),name,price,image});localStorage.setItem("fs_products",JSON.stringify(products));renderProducts();document.getElementById("pname").value="";document.getElementById("pprice").value="";document.getElementById("pimage").value=""};if(file){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(file)}else save("")}
+function checkout(){if(!cart.length)return alert(t("empty"));alert(t("order"));cart=[];renderCart()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("lang").addEventListener("change",applyLang);renderProducts();renderCart();applyLang();
+</script></body></html>
